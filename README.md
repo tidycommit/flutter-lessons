@@ -98,6 +98,12 @@ lessons/
   61-feature-skeleton/
   62-programmatic-vs-sdui/
   63-test-harness/
+  64-method-channel/
+  65-logging/
+  66-localization/
+  67-widget-test-helper/
+  68-mocktail/
+  69-golden-tests/
 packages/
   lesson_kit/                 Shared code, used as a path dependency
     lib/src/lesson_info.dart        LessonInfo: id, title, notes asset
@@ -113,23 +119,25 @@ Lessons 01–40 have no third-party runtime packages. From lesson 41 on, the
 Riverpod lessons (41 through 47, 56, 57, 59, 61, and 63) add
 `flutter_riverpod`, each to its own `pubspec.yaml` only. Lessons 48 through
 53 and 61 add `go_router` the same way. Lessons 54 through 58 add `dio`.
+Lesson 66 adds `flutter_localizations` (SDK). Lesson 68 adds `mocktail` as
+a dev dependency.
 
 ## Adding a lesson
 
-Each daily lesson is a new folder. For example, a lesson 64 on a Hero
-animation, dated 2026-11-22:
+Each daily lesson is a new folder. For example, a lesson 70 on a Hero
+animation, dated 2026-11-29:
 
 1. **Create the project** from the repo root:
 
    ```sh
    flutter create --empty --platforms web \
-     --project-name lesson_64_hero lessons/64-hero
-   cd lessons/64-hero
+     --project-name lesson_70_hero lessons/70-hero
+   cd lessons/70-hero
    rm -rf README.md .idea *.iml
-   cp ../63-test-harness/analysis_options.yaml .
+   cp ../69-golden-tests/analysis_options.yaml .
    ```
 
-2. **pubspec.yaml:** set the description to `"Lesson 64: Hero animation"`,
+2. **pubspec.yaml:** set the description to `"Lesson 70: Hero animation"`,
    then add the shared package and the notes asset:
 
    ```yaml
@@ -142,13 +150,13 @@ animation, dated 2026-11-22:
    flutter:
      uses-material-design: true
      assets:
-       - 64-hero.md
+       - 70-hero.md
    ```
 
    Add any package the lesson needs here (`flutter pub add <name>`), and
    mention that command in the lesson text.
 
-3. **Text:** add `64-hero.md`. Start it with `# Lesson 64: Hero animation`
+3. **Text:** add `70-hero.md`. Start it with `# Lesson 70: Hero animation`
    (the test checks that this heading matches the lesson info), then a
    `**Date:**` line, the explanation, the original snippet verbatim under
    `## Code`, a `## How it is adapted in this app` note, and the final
@@ -163,25 +171,25 @@ animation, dated 2026-11-22:
 
    /// This lesson, as the info button and the notes heading see it.
    const lesson = LessonInfo(
-     id: 64,
+     id: 70,
      title: 'Hero animation',
-     notesAsset: '64-hero.md',
+     notesAsset: '70-hero.md',
    );
 
    /// The whole lesson app; `main` runs it and the tests pump it.
-   const lessonApp = LessonApp(lesson: lesson, home: Lesson64Hero());
+   const lessonApp = LessonApp(lesson: lesson, home: Lesson70Hero());
 
    void main() => runApp(lessonApp);
 
-   class Lesson64Hero extends StatelessWidget {
-     const Lesson64Hero({super.key});
+   class Lesson70Hero extends StatelessWidget {
+     const Lesson70Hero({super.key});
 
      @override
      Widget build(BuildContext context) {
        return Scaffold(
          appBar: AppBar(
            title: const Text('Hero Tip'), // exactly as in the snippet
-           actions: const [LessonInfoButton(lessonId: 64)],
+           actions: const [LessonInfoButton(lessonId: 70)],
          ),
          body: const Placeholder(),
        );
@@ -196,10 +204,10 @@ animation, dated 2026-11-22:
    heading. Add tests for what the lesson teaches below them.
 
 6. In `web/index.html` and `web/manifest.json`, set the title to
-   `Lesson 64`.
+   `Lesson 70`.
 
 7. Run `flutter analyze && flutter test` in the folder (or
-   `scripts/check.sh 64`), then `flutter run -d chrome` to try it.
+   `scripts/check.sh 70`), then `flutter run -d chrome` to try it.
 
 ### The AppBar rule
 
@@ -218,8 +226,9 @@ Each lesson uses its snippet's own AppBar, with the info action added.
 - If a snippet has no AppBar, don't invent a title. Ask the teacher for one.
 - If the snippet's own `MaterialApp` is the lesson (named routes in lesson
   24 and 63, `ThemeData` in lesson 32, `MaterialApp.router` for `go_router`
-  in lessons 48 through 53 and 61), keep it, and wrap it in
-  `LessonScope(lesson: lesson, child: ...)` instead of using `LessonApp`, so
+  in lessons 48 through 53 and 61, or localizations in lesson 66), keep it,
+  and wrap it in `LessonScope(lesson: lesson, child: ...)` instead of using
+  `LessonApp`, so
   the info button can still find the notes. The first screen still has the
   info button and no back arrow: the lesson is the whole app, so there is
   no outer lessons list to pop. Screens the router pushes keep their own
@@ -243,6 +252,10 @@ Each lesson uses its snippet's own AppBar, with the info action added.
   `AppFailure` and `fromDio`, lesson 58's `FakeGraphQlAdapter` and
   `fetchHeroName`, lesson 59's `FeatureFlags`, lesson 60's `AppShape`,
   lesson 61's `NotesRepository` and `NotesRoutes`, lesson 62's `inflate`,
-  or lesson 63's `DataSetNotifier`, live in the lesson's
+  lesson 63's `DataSetNotifier`, lesson 64's `DeviceInfoApi`,
+  `ChannelDeviceInfoApi` and `FakeDeviceInfoApi`, lesson 65's `AppLog`,
+  lesson 66's `AppStrings`, lesson 67's `testApp` and `SampleCounter`,
+  lesson 68's `TodoRepository` and `TodoNotifier`, or lesson 69's
+  `MyCard`, live in the lesson's
   own `main.dart`. Since
   every lesson is its own project, two lessons can use the same name.
