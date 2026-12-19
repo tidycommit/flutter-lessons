@@ -110,6 +110,13 @@ lessons/
   73-read-a-feature/
   74-session-ui/
   75-capstone/
+  76-shared-preferences/
+  77-secure-storage/
+  78-json-schema-versioning/
+  79-cache-first/
+  80-local-tables/
+  81-optimistic-ui/
+  82-offline-queue/
 packages/
   lesson_kit/                 Shared code, used as a path dependency
     lib/src/lesson_info.dart        LessonInfo: id, title, notes asset
@@ -122,28 +129,28 @@ scripts/
 ```
 
 Lessons 01–40 have no third-party runtime packages. From lesson 41 on, the
-Riverpod lessons (41 through 47, 56, 57, 59, 61, 63, 74, and 75) add
+Riverpod lessons (41 through 47, 56, 57, 59, 61, 63, 74, 75, and 79 through 82) add
 `flutter_riverpod`, each to its own `pubspec.yaml` only. Lessons 48 through
 53, 61, and 75 add `go_router` the same way. Lessons 54 through 58 add `dio`.
 Lesson 66 adds `flutter_localizations` (SDK). Lesson 68 adds `mocktail` as
-a dev dependency. Lessons 70 through 73 add no packages.
+a dev dependency. Lessons 70 through 73 and 76 through 78 add no packages.
 
 ## Adding a lesson
 
-Each daily lesson is a new folder. For example, a lesson 76 on a Hero
-animation, dated 2026-12-06:
+Each daily lesson is a new folder. For example, a lesson 83 on a Hero
+animation, dated 2026-12-20:
 
 1. **Create the project** from the repo root:
 
    ```sh
    flutter create --empty --platforms web \
-     --project-name lesson_76_hero lessons/76-hero
-   cd lessons/76-hero
+     --project-name lesson_83_hero lessons/83-hero
+   cd lessons/83-hero
    rm -rf README.md .idea *.iml
-   cp ../75-capstone/analysis_options.yaml .
+   cp ../82-offline-queue/analysis_options.yaml .
    ```
 
-2. **pubspec.yaml:** set the description to `"Lesson 76: Hero animation"`,
+2. **pubspec.yaml:** set the description to `"Lesson 83: Hero animation"`,
    then add the shared package and the notes asset:
 
    ```yaml
@@ -156,13 +163,13 @@ animation, dated 2026-12-06:
    flutter:
      uses-material-design: true
      assets:
-       - 76-hero.md
+       - 83-hero.md
    ```
 
    Add any package the lesson needs here (`flutter pub add <name>`), and
    mention that command in the lesson text.
 
-3. **Text:** add `76-hero.md`. Start it with `# Lesson 76: Hero animation`
+3. **Text:** add `83-hero.md`. Start it with `# Lesson 83: Hero animation`
    (the test checks that this heading matches the lesson info), then a
    `**Date:**` line, the explanation, the original snippet verbatim under
    `## Code`, a `## How it is adapted in this app` note, and the final
@@ -177,25 +184,25 @@ animation, dated 2026-12-06:
 
    /// This lesson, as the info button and the notes heading see it.
    const lesson = LessonInfo(
-     id: 76,
+     id: 83,
      title: 'Hero animation',
-     notesAsset: '76-hero.md',
+     notesAsset: '83-hero.md',
    );
 
    /// The whole lesson app; `main` runs it and the tests pump it.
-   const lessonApp = LessonApp(lesson: lesson, home: Lesson76Hero());
+   const lessonApp = LessonApp(lesson: lesson, home: Lesson83Hero());
 
    void main() => runApp(lessonApp);
 
-   class Lesson76Hero extends StatelessWidget {
-     const Lesson76Hero({super.key});
+   class Lesson83Hero extends StatelessWidget {
+     const Lesson83Hero({super.key});
 
      @override
      Widget build(BuildContext context) {
        return Scaffold(
          appBar: AppBar(
            title: const Text('Hero Tip'), // exactly as in the snippet
-           actions: const [LessonInfoButton(lessonId: 76)],
+           actions: const [LessonInfoButton(lessonId: 83)],
          ),
          body: const Placeholder(),
        );
@@ -210,10 +217,10 @@ animation, dated 2026-12-06:
    heading. Add tests for what the lesson teaches below them.
 
 6. In `web/index.html` and `web/manifest.json`, set the title to
-   `Lesson 76`.
+   `Lesson 83`.
 
 7. Run `flutter analyze && flutter test` in the folder (or
-   `scripts/check.sh 76`), then `flutter run -d chrome` to try it.
+   `scripts/check.sh 83`), then `flutter run -d chrome` to try it.
 
 ### The AppBar rule
 
@@ -264,8 +271,14 @@ Each lesson uses its snippet's own AppBar, with the info action added.
   lesson 68's `TodoRepository` and `TodoNotifier`, lesson 69's
   `MyCard`, lesson 70's `E2eLesson`, lesson 71's `UiChecklist`, lesson 72's
   `HostShell`, lesson 73's `FeatureStep` and `steps`, lesson 74's
-  `SessionNotifier` and `sessionProvider`, or lesson 75's `Tokens`,
+  `SessionNotifier` and `sessionProvider`, lesson 75's `Tokens`,
   `AppButton`, `AppTextField`, `Idea`, `IdeaRepository`, `FakeIdeaRepository`
-  and `CapstoneRoutes`, live in the lesson's
+  and `CapstoneRoutes`, lesson 76's `KeyValueStore` and
+  `MemoryKeyValueStore`, lesson 77's `SecureTokenStore` and
+  `InMemorySecureTokenStore`, lesson 78's `Note`, lesson 79's
+  `ArticlesRepository`, `InMemoryArticlesRepository` and `ArticlesNotifier`,
+  lesson 80's `NotesDb`, `FakeNotesDb` and `NotesQueryNotifier`, lesson 81's
+  `FakeTasksApi` and `TasksNotifier`, or lesson 82's `FakeServer`,
+  `QueueStore`, `InMemoryQueueStore` and `NotesQueueNotifier`, live in the lesson's
   own `main.dart`. Since
   every lesson is its own project, two lessons can use the same name.
